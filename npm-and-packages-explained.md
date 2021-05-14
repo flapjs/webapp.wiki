@@ -1,5 +1,3 @@
-# DEPENDENCIES
-
 # Dependencies
 
 ## What is this for?
@@ -39,11 +37,6 @@ To make sure any future contributor can update the tools we use, we must show ou
 - This allows us to use `import` with css files, which also allows `webpack`, and its related plugins and functions, to manage them.
 - This also allows CSS to be styled locally to a component, resolving global namespace conflicts and other issues with global stylesheets. How it achieves this is by replacing the class names with a uniquely generated hash for each comopnent’s stylesheet. Therefore, the style is still loaded globally, but the namespaces will never conflict.
 
-## style-loader - NOT USED
-
-- This is usually used in-tandem with `css-loader` for loading stylesheets. However, `mini-css-extract-plugin` already has this implemented and therefore makes this obsolete. Currently, because we use `mini-css-extract-plugin`, we do NOT use this.
-
-> SETUP: This increases the importLoaders property of css-loader by 1.
 
 ## file-loader
 
@@ -86,19 +79,6 @@ To make sure any future contributor can update the tools we use, we must show ou
 
 > SETUP: ‘babel-eslint’ is added as a ‘parser’ property in .eslintrc.js. Then the ‘allowImportExportEverywhere’ is set to true under ‘parserOptions’. And that is it!
 
-## babel-plugin-react-css-module - NOT USED
-
-- This is usually used for CSS modules, but css-loader already takes care of this. And this plugin also has a few bugs that are probably never getting fixed. So this information is just here for posterity’s sake.
-- The reason we don’t use `react-css-modules`, which serves the same purpose as this one, is because it has a limitation where all classNames must be camelCase. This Babel plugin allows us to use dash-case names, just as you would expect by convention for CSS.
-- It is dependent upon `css-loader` and `style-loader` (replaced by `mini-css-extract-plugin`).
-- There is one issue however: it does inject a runtime function for resolving unidentifiable CSS class names (therefore it is a production dependency). Although this is not good for bloat, albeit minimal, it is really small and almost negligible in performance. But this is important to keep in mind when considering newer tools.
-- One more important thing to note: this is not the same as CSS-in-JS or inline styles, and is actually better than those alternatives. Here’s why.
-    - Both inline styles and CSS-in-JS forces styles to live within the component as JavaScript objects.
-        - Firstly, for inline styles, this is poor for performance as the browser must evaluate your JavaScript before a style could be computed. We want it to load everything as fast as possible, removing dependency bottlenecks. CSS-in-JS circumvents this by attaching style tags to the head instead of loading them from script tags. Although this is an agreeable solution, it does not satisfy the next issue.
-        - Secondly, there should be a separation of concerns for style and logic/semantics. Style should have nothing to do with how the component functions and should be interchangeable, like themes. If I were to build another component, I will likely want to use the same stylesheet for the style, and if it is within a component class, I would begin using the ENTIRE component class for their style. This is a bad design pattern, because modularity is violated. It allows bad import practices.
-- https://github.com/gajus/babel-plugin-react-css-modules
-
-> NOTICE:: There is currently an issue where if you try to add an undeclared style class name in JavaScript, then create it afterwards in CSS, it will not update correctly. To resolve this, re-save the JavaScript file. There is an open issue pertaining to this problem: https://github.com/gajus/babel-plugin-react-css-modules/issues/200
 
 ## mini-css-extract-plugin
 
