@@ -22,3 +22,9 @@ It is recommended to write only a single `.spec.js` file per “subject”. And 
 ```
 
 **NOTE:** If a test runs into any errors or failures, any outputs gathered during computation are outputted in the order they occur, therefore `console.log` should print in the order expected. If a test was successful, all test output is consumed and not printed.
+
+# FILES_SPEC
+
+# Spec files
+
+Any scripts that ends with `.spec.js` will be processed by `jest` as a unit test. These are your basic unit tests which can test any JavaScript and also React components (as it is currently set up to do).
